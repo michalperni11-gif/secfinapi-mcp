@@ -69,7 +69,7 @@ const periodArg = z
   .optional()
   .describe("Reporting period filter. Defaults to annual (10-K filings).");
 
-const server = new McpServer({ name: "secfinapi", version: "0.1.0" });
+const server = new McpServer({ name: "secfinapi", version: "0.1.1" });
 
 server.tool(
   "get_company_info",
@@ -105,8 +105,11 @@ server.tool(
 
 server.tool(
   "get_balance_sheet",
-  "Standardized balance sheet (assets, liabilities, equity) for a US " +
-    "public company, parsed from SEC EDGAR XBRL filings.",
+  "Standardized balance sheet for a US public company — total and current " +
+    "assets, cash and equivalents, total and current liabilities, total " +
+    "debt, and shareholders' equity (~37 line items), normalized from SEC " +
+    "EDGAR XBRL filings. Each period carries its filing date, so the data " +
+    "is point-in-time and lookahead-free.",
   { ticker: tickerArg, period: periodArg },
   async ({ ticker, period }) => {
     try {
@@ -135,9 +138,12 @@ server.tool(
 
 server.tool(
   "get_metrics",
-  "40+ financial ratios and metrics for a US public company: ROE, ROIC, " +
-    "gross/operating/net margin, FCF margin, debt/equity, current ratio, " +
-    "and year-over-year growth rates.",
+  "40+ financial ratios and metrics for a US public company, computed from " +
+    "its standardized SEC EDGAR filings: profitability (ROE, ROIC, gross/" +
+    "operating/net margin, FCF margin), leverage (debt/equity, current " +
+    "ratio), per-share figures (diluted EPS), and year-over-year growth " +
+    "rates for revenue, net income and EPS. Returns the most recent " +
+    "reported period.",
   { ticker: tickerArg },
   async ({ ticker }) => {
     try {
