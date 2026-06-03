@@ -179,7 +179,7 @@ server.tool(
 
 server.tool(
   "get_metrics",
-  "50+ financial ratios and metrics for a US public company: ROE, ROIC, " +
+  "40+ financial ratios and metrics for a US public company: ROE, ROIC, " +
     "gross/operating/net margin, FCF margin, debt/equity, current ratio, " +
     "and year-over-year growth rates." + UNTRUSTED_DATA_NOTE,
   { ticker: tickerArg },
