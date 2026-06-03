@@ -1,7 +1,7 @@
 # secfinapi-mcp
 
 MCP server for [SECfinAPI](https://www.secfinapi.com) — standardized SEC EDGAR
-financial data (income statements, balance sheets, cash flow, 50+ ratios) as
+financial data (income statements, balance sheets, cash flow, 40+ ratios) as
 tools for Claude, Cursor, and other AI assistants.
 
 Ask your AI assistant things like *"What's Apple's revenue trend?"* or
@@ -63,7 +63,7 @@ Same config shape in the editor's MCP settings — `command`, `args`, and the
 | `get_income_statement` | Standardized income statement (with filing dates) |
 | `get_balance_sheet` | Standardized balance sheet |
 | `get_cash_flow` | Standardized cash flow statement |
-| `get_metrics` | 50+ financial ratios (ROE, ROIC, margins, growth…) |
+| `get_metrics` | 40+ financial ratios (ROE, ROIC, margins, growth…) |
 | `list_companies` | List / search the available US public companies |
 
 ## Environment variables
